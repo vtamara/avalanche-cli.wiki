@@ -2,13 +2,13 @@
 2. With the course about Precompiled EVM I was able to port other ava-labs tools to OpenBSD-adJ as describe at https://github.com/ava-labs/avalanchego/issues/2782 and with instructions to use at https://github.com/vtamara/avalanchego/wiki/A-local-environment-in-OpenBSD-adJ-7.4-for-Avalanche
 3. I resumed the porting effort of avalanche-cli using the version v1.4.1 for which in my fork I created the branch v1.4.1adJ74 and applied the sames techniques I used for other ava-labs tools. With that the commands `bin/avalanche subnet create <subnet>` and `bin/avalanche subnet describe <subnet>` work.
 4. However:
-```
-% bin/avalanche network start                
-Error: failed starting gRPC server process: exec: no command
-```
-debugging with
-```
-% bin/avalanche network start --log-level DEBUG
-```
+   ```
+   % bin/avalanche network start                
+   Error: failed starting gRPC server process: exec: no command
+   ```
+   debugging with
+   ```
+   % bin/avalanche network start --log-level DEBUG
+   ```
 
 
