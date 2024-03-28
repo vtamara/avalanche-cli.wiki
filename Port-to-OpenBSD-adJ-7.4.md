@@ -9,7 +9,7 @@
    ```
    We modified this program to download binaries of subnet-evm from https://github.com/vtamara/subnet-evm however we have
    prepared binaries just for the version 0.5.6.
-
+   It is also necessary to increase file descriptors limit as we described at 
  the commands `bin/avalanche subnet create <subnet>` and `bin/avalanche subnet describe <subnet>` work.
 4. However:
    ```
