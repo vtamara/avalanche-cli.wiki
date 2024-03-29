@@ -12,8 +12,18 @@
    We modified this program to download binaries of subnet-evm from https://github.com/vtamara/subnet-evm however we have
    prepared binaries just for the version 0.5.6 (it is weird that pushing the arrow keys to select the version doesn´t update immidiatly the screen).
    It is also necessary to increase file descriptors limit as we described at https://github.com/vtamara/avalanchego/wiki/A-local-environment-in-OpenBSD-adJ-7.4-for-Avalanche#251-increase-number-of-file-descriptors
+   
 4. The command `bin/avalanche subnet describe martinsSubnet` also works.
-5. However:
+5. It is necessary to clone avalanchego in the right directory and use the right branch:
+   ```
+   mkdir -p ~/go/src/github.com/ava-labs
+   cd ~/go/src/github.com/ava-labs
+   git clone git@github.com:vtamara/avalanchego
+   cd avalanchego
+   git checkout v1.10.11adJ74
+   ./scripts/build.sh
+   ```
+6. However:
    ```
    % bin/avalanche network start                
    Error: failed starting gRPC server process: exec: no command
