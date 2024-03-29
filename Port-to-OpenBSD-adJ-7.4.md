@@ -9,28 +9,25 @@
    ./scripts/build.sh
    bin/avalanche subnet create martinsSubnet
    ```
-   We modified this program to download binaries of subnet-evm from https://github.com/vtamara/subnet-evm however we have
-   prepared binaries just for the version 0.5.6 (it is weird that pushing the arrow keys to select the version doesn´t update immidiatly the screen).
-   It is also necessary to increase file descriptors limit as we described at https://github.com/vtamara/avalanchego/wiki/A-local-environment-in-OpenBSD-adJ-7.4-for-Avalanche#251-increase-number-of-file-descriptors
-   
+   * We modified this program to download binaries of subnet-evm from <https://github.com/vtamara/subnet-evm> however we have
+     prepared binaries just for the version 0.5.6 (it is weird that pushing the arrow keys to select the version doesn´t update immidiatly the screen).
+   * It is also necessary to increase file descriptors limit as we described at https://github.com/vtamara/avalanchego/wiki/A-local-environment-in-OpenBSD-adJ-7.4-for-Avalanche#251-increase-number-of-file-descriptors
+   * We have found very usefule the flag `--log-level DEBUG` and we have added printing of additional information in the sources --we consider slow the compilation process because rebuilds everything with a simple change like adding a `print` or `println`.
 4. The command `bin/avalanche subnet describe martinsSubnet` also works.
-5. It is necessary to clone avalanchego in the right directory and use the right branch:
-   ```
-   mkdir -p ~/go/src/github.com/ava-labs
-   cd ~/go/src/github.com/ava-labs
-   git clone git@github.com:vtamara/avalanchego
-   cd avalanchego
-   git checkout v1.10.11adJ74
-   ./scripts/build.sh
-   ```
-6. However:
-   ```
-   % bin/avalanche network start                
-   Error: failed starting gRPC server process: exec: no command
-   ```
-   debugging with
-   ```
-   % bin/avalanche network start --log-level DEBUG
-   ```
-
-
+5. After our changes, to be able to run `bin/avalanche network start` it is necessary to clone avalanchego in the right directory and use the right branch:
+     ```
+     mkdir -p ~/go/src/github.com/ava-labs
+     cd ~/go/src/github.com/ava-labs
+     git clone git@github.com:vtamara/avalanchego
+     cd avalanchego
+     git checkout v1.10.11adJ74
+     ./scripts/build.sh
+     ```
+6. To deploy we experienced in Linux that it was more effective: `bin/avalanche network stop; bin/avalanche subnet deploy martinsSubnet`
+   * This copies the binary `~/.avalanche-cli/plugins/qAyxLrxbFLh1MHudbX6DMJs2WxQxuhqKxHs4DAYkg4RU7NXsS` and when the procedure is not completed it mus be removed manually to try again the relaunching: 
+     ```
+     rm ~/.avalanche-cli/plugins/qAyxLrxbFLh1MHudbX6DMJs2WxQxuhqKxHs4DAYkg4RU7NXsS
+     bin/avalanche network stop
+     bin/avalanche subnet deploy martinsSubnet
+     ```
+   * `Error: execution reverted`
