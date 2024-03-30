@@ -26,8 +26,9 @@
 6. To deploy we experienced in Linux that it was more effective: `bin/avalanche network stop; bin/avalanche subnet deploy martinsSubnet`
    * This copies the binary `~/.avalanche-cli/plugins/qAyxLrxbFLh1MHudbX6DMJs2WxQxuhqKxHs4DAYkg4RU7NXsS` and when the procedure is not completed it mus be removed manually to try again the relaunching: 
      ```
+     ./scripts/build.sh
      rm ~/.avalanche-cli/plugins/qAyxLrxbFLh1MHudbX6DMJs2WxQxuhqKxHs4DAYkg4RU7NXsS
      bin/avalanche network stop
-     bin/avalanche subnet deploy martinsSubnet
+     bin/avalanche subnet deploy martinsSubnet --log-level DEBUG
      ```
    * `Error: execution reverted`
