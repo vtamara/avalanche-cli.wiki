@@ -10,7 +10,7 @@
    bin/avalanche subnet create martinsSubnet
    ```
    * We modified this program to download binaries of subnet-evm from <https://github.com/vtamara/subnet-evm> however we have
-     prepared binaries just for the version 0.5.6 (it is weird that pushing the arrow keys to select the version doesn´t update immidiatly the screen).
+     prepared binaries just for the version 0.5.6 (it is weird that pushing the arrow keys to select the version doesn´t update immidiatly the screen). Before downloading it verifies if it is available at `/~/.avalanche-cli/bin/subnet-evm/subnet-evm-v0.5.6/subnet-evm`
    * It is also necessary to increase file descriptors limit as we described at https://github.com/vtamara/avalanchego/wiki/A-local-environment-in-OpenBSD-adJ-7.4-for-Avalanche#251-increase-number-of-file-descriptors
    * We have found very usefule the flag `--log-level DEBUG` and we have added printing of additional information in the sources --we consider slow the compilation process because rebuilds everything with a simple change like adding a `print` or `println`.
 4. The command `bin/avalanche subnet describe martinsSubnet` also works.
