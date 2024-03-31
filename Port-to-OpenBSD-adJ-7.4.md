@@ -39,7 +39,7 @@
      [03-31|06:24:04.260] INFO ux/output.go:42 Teleporter Messenger successfully deployed to c-chain (0x253b2784c75e510dD0fF1da844684a1aC0aa5fcf)
      Error: execution reverted
      ```
-     After that no process hears the expected port 9650 but eventually redoing the compilation and running will produce:
+     After that no process hears the expected port 9650 and usually redoing the compilation and running will produce a different error:
      ```
      [03-31|05:24:02.374] INFO ux/output.go:42 Deploying Blockchain. Wait until network acknowledges...
      ================================= !!! ================================          
@@ -66,3 +66,4 @@
      [03-31|05:24:03.238] INFO ux/output.go:42 ================!!! end of errors in logs !!! ========================                                                
      Error: failed to deploy blockchain: rpc error: code = Unknown desc = failure to register blockchain alias martinsSubnet on node node4: failed to decode client response: there is no ID with alias: 2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M
      ```
+     that disapears by rebooting.
