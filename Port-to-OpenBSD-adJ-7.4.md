@@ -49,8 +49,7 @@
      ----------------------------------------------------------------------                                                                                          
      [03-31|05:24:03.188] INFO ux/output.go:42 ----------------------------------------------------------------------                                                
      -- Found error logs in file at path /home/vtamara/.avalanche-     cli/runs/network_20240331_052355/node1/logs/2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M.log:
-     [03-31|05:24:03.188] INFO ux/output.go:42 -- Found error logs in file at path /home/vtamara/.avalanche-     cli/runs/network_20240331_052355/node1/logs/2hUcNFYGi4utM
-     7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M.log:
+     [03-31|05:24:03.188] INFO ux/output.go:42 -- Found error logs in file at path /home/vtamara/.avalanche-     cli/runs/network_20240331_052355/node1/logs/2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M.log:
 
      WARN [03-31|05:24:03.056] <2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M Chain> github.com/ava-labs/subnet-evm/core/rawdb/accessors_metadata.go:131: Error reading unclean shutdown markers error="not found"
      [03-31|05:24:03.188] INFO ux/output.go:42 WARN [03-31|05:24:03.056] <2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M Chain> github.com/ava-labs/subnet-evm/core/rawdb/accessors_metadata.go:131: Error reading unclean shutdown markers error="not found"
