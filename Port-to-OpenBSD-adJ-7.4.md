@@ -31,4 +31,39 @@
      bin/avalanche network stop
      bin/avalanche subnet deploy martinsSubnet --log-level DEBUG
      ```
-   * `Error: execution reverted`
+   * We are experiencing 
+     ```
+     [03-31|06:24:02.205] INFO ux/output.go:42 Loading stored key "cli-awm-relayer" for relayer ops
+     [03-31|06:24:02.214] INFO ux/output.go:42 
+     Teleporter Messenger successfully deployed to c-chain (0x253b2784c75e510dD0fF1da844684a1aC0aa5fcf)
+     [03-31|06:24:04.260] INFO ux/output.go:42 Teleporter Messenger successfully deployed to c-chain (0x253b2784c75e510dD0fF1da844684a1aC0aa5fcf)
+     Error: execution reverted
+     ```
+     After that no process hears the expected port 9650 but eventually redoing the compilation and running will produce:
+     ```
+     [03-31|05:24:02.374] INFO ux/output.go:42 Deploying Blockchain. Wait until network acknowledges...
+     ================================= !!! ================================          
+     [03-31|05:24:03.188] INFO ux/output.go:42 ================================= !!! ================================                                                
+     Found some error strings in the logs, check these for possible causes:                                                                                          
+     [03-31|05:24:03.188] INFO ux/output.go:42 Found some error strings in the logs, check these for possible causes:  
+     ----------------------------------------------------------------------                                                                                          
+     [03-31|05:24:03.188] INFO ux/output.go:42 ----------------------------------------------------------------------                                                
+     -- Found error logs in file at path /home/vtamara/.avalanche-     cli/runs/network_20240331_052355/node1/logs/2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M.log:
+     [03-31|05:24:03.188] INFO ux/output.go:42 -- Found error logs in file at path /home/vtamara/.avalanche-     cli/runs/network_20240331_052355/node1/logs/2hUcNFYGi4utM
+     7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M.log:
+
+     WARN [03-31|05:24:03.056] <2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M Chain> github.com/ava-labs/subnet-evm/core/rawdb/accessors_metadata.go:131: Error reading unclean shutdown markers error="not found"
+     [03-31|05:24:03.188] INFO ux/output.go:42 WARN [03-31|05:24:03.056] <2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M Chain> github.com/ava-labs/subnet-evm/core/rawdb/accessors_metadata.go:131: Error reading unclean shutdown markers error="not found"
+     ...
+     -- Found error logs in file at path /home/vtamara/.avalanche-cli/runs/server_20240331_052354/avalanche-cli-backend.log:                                         
+     [03-31|05:24:03.238] INFO ux/output.go:42 -- Found error logs in file at path /home/vtamara/.avalanche-cli/runs/server_20240331_052354/avalanche-cli-backend.log:                                                                                                                                                               
+                                                                                                                                                                
+     [03-31|05:24:03.041] ERROR server/server.go:506 failed to create blockchains {"error": "failure to register blockchain alias martinsSubnet on node node4: failed to decode client response: there is no ID with alias: 2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M"}                                                     
+     [03-31|05:24:03.238] INFO ux/output.go:42 [03-31|05:24:03.041] ERROR server/server.go:506 failed to create blockchains {"error": "failure to register blockchain alias martinsSubnet on node node4: failed to decode client response: there is no ID with alias: 2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M"}           
+     ----------------------------------------------------------------------                                                                                          
+     [03-31|05:24:03.238] INFO ux/output.go:42 ----------------------------------------------------------------------                                                
+                                                                                                                                                                
+     ================!!! end of errors in logs !!! ========================                                                                                          
+     [03-31|05:24:03.238] INFO ux/output.go:42 ================!!! end of errors in logs !!! ========================                                                
+     Error: failed to deploy blockchain: rpc error: code = Unknown desc = failure to register blockchain alias martinsSubnet on node node4: failed to decode client response: there is no ID with alias: 2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M
+     ```
