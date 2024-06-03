@@ -67,3 +67,9 @@
      Error: failed to deploy blockchain: rpc error: code = Unknown desc = failure to register blockchain alias martinsSubnet on node node4: failed to decode client response: there is no ID with alias: 2hUcNFYGi4utM7hMnKquuvMd5C1XPYZC5sKNww73dELmhtCu4M
      ```
      that disapears by rebooting.
+
+----
+
+Trying to solve, we added several lines of debuggin information to avalanche-cli and we will make our attempt to describe the flow here:
+
+
