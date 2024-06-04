@@ -73,3 +73,8 @@
 Trying to solve, we added several lines of debuggin information to avalanche-cli and we will make our attempt to describe the flow here:
 
 
+It seems it iw working even when an error message is presented in this way:
+
+1. Erasing the plugins directory requires creating the subnet again because in that operation subnet-evm is downloaded and builds the plugin in the right location.
+
+2. It worked to do `start network`  and after `subnet deploy` although it presents an error messages it worked.
